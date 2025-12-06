@@ -1,0 +1,38 @@
+\section{Métricas Escolhidas}
+
+A avaliação de qualidade do código no \textit{OpenOps} utilizou métricas que
+complementam a análise estrutural do monorepo e da arquitetura de \textit{deploy},
+permitindo uma visão quantitativa da modularidade e da manutenibilidade do sistema.
+Essas métricas foram selecionadas por sua relevância em projetos distribuídos e com
+elevado grau de reutilização interna, como é o caso de um \textit{Monorepo Modular}.
+
+\begin{table}[H]
+    \centering
+    \caption{Métricas utilizadas na avaliação de qualidade do código do \textit{OpenOps}.}
+    \label{tab:metricas}
+    \begin{tabular}{p{3.2cm} p{5.5cm} p{5.7cm}}
+        \toprule
+        \textbf{Métrica}                                                     & \textbf{Descrição} & \textbf{Justificativa para a escolha} \\
+        \midrule
+        \textbf{Coesão (LCOM)}                                               &
+        Mede o grau de coesão interna entre métodos de uma classe ou módulo. &
+        Garante responsabilidade única e modularidade clara em cada componente do monorepo.                                               \\
+
+        \textbf{Acoplamento (CBO)}                                           &
+        Número de dependências externas de uma classe ou módulo.             &
+        Ajuda a identificar dependências excessivas que podem levar a um “monólito distribuído”.                                          \\
+
+        \textbf{Complexidade Ciclomática}                                    &
+        Número de caminhos logicamente independentes no código.              &
+        Sinaliza dificuldades de teste e manutenção, especialmente no \textit{Engine} e em \textit{Blocks}.                               \\
+
+        \textbf{Tamanho do Módulo (LOC)}                                     &
+        Contagem de linhas de código de cada módulo/componente.              &
+        Aponta módulos grandes com risco de baixa coesão e violações do SRP.                                                              \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Essa seleção de métricas permite apoiar decisões de refatoração com base em dados
+objetivos, complementando os resultados obtidos pela inspeção do grafo de dependências
+(Figura~\ref{fig:nxgraph}) e da arquitetura de produção (Figura~\ref{fig:argocd}).

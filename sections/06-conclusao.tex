@@ -1,0 +1,36 @@
+\section{Conclusão e Trabalhos Futuros}
+
+A análise arquitetural do \textit{OpenOps} demonstra que o projeto apresenta uma
+arquitetura robusta e alinhada a boas práticas de engenharia de software. A combinação
+do \textit{Monorepo Modular} (via \textit{Nx}) com a arquitetura de \textit{Microsserviços
+    Conteinerizados} (via \textit{Kubernetes/ArgoCD}) proporciona agilidade no
+desenvolvimento, modularidade elevada e escalabilidade horizontal dos componentes.
+A separação de responsabilidades entre \textit{API}, \textit{Engine} e \textit{Blocks}
+reforça coesão e mantém o acoplamento sob controle.
+
+No entanto, o uso de múltiplas ferramentas e tecnologias traz consigo maior complexidade
+operacional e demanda um nível de especialização elevado da equipe. Além disso, a
+ausência de dados quantitativos consolidados das métricas analisadas limita a validação
+empírica da evolução da qualidade do código no estado atual do projeto.
+
+Como trabalhos futuros, recomenda-se:
+
+\begin{itemize}
+    \item \textbf{Estabelecimento de um Dashboard de Qualidade:}
+          Monitorar continuamente LCOM, CBO e Complexidade Ciclomática,
+          definindo alertas automáticos para degradação arquitetural.
+
+    \item \textbf{Validação das Propostas Implementadas:}
+          Avaliar o impacto das ações de melhoria — como rastreamento distribuído e
+          governança mais restrita do monorepo — na redução do overhead operacional,
+          no tempo de resposta e na queda do acoplamento acidental.
+
+    \item \textbf{Superação das Limitações Identificadas:}
+          A falta de resultados quantitativos consolidados deve ser sanada em iterações
+          futuras, estabelecendo uma linha de base comparativa que permita validar a
+          evolução da qualidade da arquitetura ao longo do tempo.
+\end{itemize}
+
+Com o avanço dessas ações, o \textit{OpenOps} tende a se consolidar como uma
+plataforma sustentável, escalável e de fácil manutenção, mantendo sua relevância e
+evolução contínua no contexto de automação e \textit{FinOps}.

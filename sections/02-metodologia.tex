@@ -1,0 +1,70 @@
+\section{Metodologia Adotada}
+
+A análise arquitetural do \textit{OpenOps} seguiu uma abordagem mista,
+combinando a avaliação estática do código e a análise da arquitetura
+de \textit{deploy} em ambiente distribuído.
+
+\subsection{Etapas da Análise}
+
+\begin{itemize}
+    \item \textbf{Análise Estrutural do Monorepo:}
+          Utilizou-se o grafo de dependências gerado pelo \textit{Nx} para
+          visualizar relações entre aplicações e bibliotecas, permitindo avaliar
+          coesão, acoplamento e conformidade com as regras de dependência
+          definidas no arquivo \texttt{nx.json}.
+
+          \begin{figure}[h]
+              \centering
+              \includegraphics[width=.85\textwidth]{images/dependency-graph.png}
+              \caption{Grafo de dependências do monorepo do \textit{OpenOps}. Bibliotecas centrais
+                  como \textit{shared} e \textit{ui-components} são amplamente reutilizadas, indicando
+                  boa modularidade. Os \textit{blocks} mantêm baixo acoplamento e não há ciclos,
+                  demonstrando conformidade com as restrições de dependência definidas no
+                  \texttt{nx.json}.}
+              \label{fig:nxgraph}
+          \end{figure}
+
+
+    \item \textbf{Análise da Arquitetura de Deploy:}
+          Foram inspecionadas as configurações de orquestração
+          (\textit{Docker Compose} para desenvolvimento/teste e
+          \textit{Helm} para produção em \textit{Kubernetes}),
+          com o objetivo de entender comunicação (\textit{Services}),
+          isolamento (\textit{Deployments}) e persistência
+          (\textit{Persistent Volume Claims}).
+
+          \begin{figure}[H]
+              \centering
+              \includegraphics[width=.85\textwidth]{images/argo-menor.png}
+              \caption{Visualização do \textit{deploy} do \textit{OpenOps} no \textit{Kubernetes},
+                  exibida pelo \textit{ArgoCD}. Observa-se que cada componente principal
+                  (\textit{openops-app}, \textit{openops-engine}, \textit{openops-analytics} e
+                  \textit{openops-tables}) é executado como \textit{Deployment}, com réplicas
+                  gerenciadas automaticamente. Serviços de suporte como \textit{Redis},
+                  \textit{PostgreSQL} e \textit{Nginx} também são executados de forma isolada,
+                  garantindo comunicação interna controlada e resiliência operacional.}
+              \label{fig:argocd}
+          \end{figure}
+
+
+    \item \textbf{Avaliação de Qualidade da Arquitetura:}
+      A modularidade foi examinada segundo quatro princípios clássicos de
+      design de software: coesão, acoplamento, abstração e conascência,
+      correlacionando-os com os componentes principais
+      (\textit{API}, \textit{Engine}, \textit{UI}, \textit{Blocks}).
+
+      \begin{figure}[H]
+          \centering
+          \includegraphics[width=.95\textwidth]{images/sonarqube.png}
+          \caption{Resultado preliminar da análise estática no \textit{SonarQube}.
+          Observa-se que a aplicação atende ao \textit{Quality Gate}, porém há pontos de
+          atenção como alta quantidade de \textit{open issues} de manutenção e duplicações
+          em trechos de código, indicando oportunidades de refatoração em módulos
+          centrais da plataforma.}
+          \label{fig:sonarqube}
+      \end{figure}
+
+\end{itemize}
+
+Além disso, foram consideradas métricas de qualidade de código, incluindo
+complexidade e duplicação, conforme resultados preliminares do \textit{SonarQube}.

@@ -1,0 +1,57 @@
+\section{Introdução}
+
+Este relatório apresenta uma análise arquitetural detalhada do projeto 
+\textit{OpenOps}, uma plataforma de automação \textit{No-Code} de código 
+aberto orientada a \textit{FinOps}. O sistema utiliza \textit{workflows} 
+customizáveis para automatizar processos de otimização de custos, 
+orçamentação e alocação, promovendo colaboração entre equipes de 
+Engenharia, \textit{DevOps}, Finanças e demais \textit{stakeholders}.
+
+A arquitetura é baseada em um \textit{Monorepo Modular} gerenciado pelo 
+\textit{Nx}, abrangendo os componentes principais da plataforma: 
+\textit{Frontend}, \textit{Backend API}, \textit{Engine} (motor de execução 
+de \textit{workflows}) e \textit{Blocks} (módulos de integração). 
+O \textit{deploy} é realizado por meio de microsserviços conteinerizados, gerenciados com \textit{Helm}, garantindo escalabilidade e resiliência.
+
+Esta análise consolida uma visão estruturada dos componentes, 
+dependências e métricas de modularidade e qualidade do código, 
+fornecendo subsídios técnicos para a evolução contínua do sistema.
+
+\subsection{Objetivos}
+
+\subsubsection{Geral}
+Avaliar e documentar a arquitetura de software do \textit{OpenOps}, 
+identificando seus estilos arquiteturais, analisando sua modularidade 
+e propondo melhorias fundamentadas em métricas de qualidade.
+
+\subsubsection{Específicos}
+
+\begin{itemize}
+    \item Descrever a estrutura do \textit{Monorepo Modular} e o papel 
+    dos principais componentes (\textit{Frontend}, \textit{Backend API}, 
+    \textit{Engine}, \textit{Blocks}).
+    \item Justificar a adoção de microsserviços conteinerizados para 
+    \textit{deploy} em \textit{Kubernetes}.
+    \item Avaliar modularidade com base em coesão, acoplamento, 
+    abstração e conascência.
+    \item Identificar \textit{trade-offs} arquiteturais relevantes.
+    \item Propor melhorias de arquitetura e código para mitigar 
+    pontos críticos identificados.
+\end{itemize}
+
+\subsection{Motivação}
+
+A evolução sustentável do \textit{OpenOps} depende de uma arquitetura 
+compreensível, modular e resiliente. A análise formal permite:
+
+\begin{itemize}
+    \item Aumentar a manutenibilidade: estrutura modular reduz 
+    curva de aprendizado e esforço de evolução.
+    \item Garantir escalabilidade: confirma que o \textit{deploy} via 
+    \textit{Kubernetes} suporta crescimento horizontal na execução 
+    de \textit{workflows}.
+    \item Mitigar riscos: identifica gargalos de acoplamento e 
+    previne a formação de um ``monólito distribuído''.
+    \item Sustentar decisões estratégicas: estabelece base objetiva 
+    para futuras definições de arquitetura e investimento.
+\end{itemize}

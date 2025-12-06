@@ -1,0 +1,80 @@
+\section{Análise (Resultados)}
+
+\subsection{Estilos arquiteturais adotados pela ferramenta e sua justificativa}
+
+O \textit{OpenOps} adota uma arquitetura híbrida, combinando dois estilos principais:
+\textit{Monorepo Modular} para organização do código-fonte e
+\textit{Microsserviços Conteinerizados} para o \textit{deploy} em produção. Essa abordagem
+busca otimizar reuso, modularidade e escalabilidade do sistema.
+
+\textbf{Monorepo Modular (Nx).}
+O monorepo organiza o código em módulos bem definidos, como \textit{Frontend},
+\textit{Backend API}, \textit{Engine} e \textit{Blocks} de integração, facilitando
+compartilhamento e consistência de tipos, interfaces e utilitários.
+Essa estrutura também conta com gerenciamento de dependências por meio do \textit{Nx Graph},
+que impede ciclos e reduz acoplamento indesejado entre módulos.
+
+\begin{table}[H]
+    \centering
+    \caption{Benefícios do estilo Monorepo Modular no \textit{OpenOps}.}
+    \begin{tabular}{p{4cm} p{9cm}}
+        \toprule
+        \textbf{Benefício Arquitetural} & \textbf{Justificativa no OpenOps}                    \\
+        \midrule
+        Reutilização de Código          &
+        Redução de duplicação por meio de \textit{packages/shared}, reutilizado por
+        Frontend, API e Engine.                                                                \\
+        Gerenciamento de Dependências   &
+        O \textit{Nx} aplica restrições de dependência evitando ciclos entre módulos.          \\
+        Desenvolvimento Coordenado      &
+        Alterações transversais podem ser entregues em \textit{commits} únicos e consistentes. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Microsserviços Conteinerizados (Kubernetes/ArgoCD).}
+No ambiente produtivo, cada componente é implantado como um \textit{Deployment} independente
+no \textit{Kubernetes}, com atualizações contínuas via \textit{ArgoCD} (\textit{GitOps}). Serviços como
+\textit{Redis} e \textit{PostgreSQL} operam isolados e resilientes, assegurando continuidade operacional.
+
+\begin{table}[H]
+    \centering
+    \caption{Benefícios do estilo Microsserviços no \textit{OpenOps}.}
+    \begin{tabular}{p{4cm} p{9cm}}
+        \toprule
+        \textbf{Benefício Arquitetural} & \textbf{Justificativa no OpenOps}  \\
+        \midrule
+        Escalabilidade Horizontal       &
+        Permite escalar o \textit{Engine} independentemente da API ou da UI. \\
+        Tolerância a Falhas             &
+        Falhas localizadas não comprometem o funcionamento global.           \\
+        Isolamento Tecnológico          &
+        Serviços podem adotar tecnologias distintas conforme o caso de uso.  \\
+        Deploy Contínuo                 &
+        Atualizações independentes sem afetar o restante da aplicação.       \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+O estilo adotado proporciona boa modularidade, mas introduz maior complexidade operacional
+e curva de aprendizagem elevada para novos desenvolvedores.
+
+
+\subsection{Métricas avaliadas}
+
+A análise qualitativa indica que a arquitetura apresenta forte modularidade: módulos com
+responsabilidades bem definidas, baixo acoplamento entre \textit{Blocks} e adequada abstração
+no \textit{packages/blocks/framework}. Entretanto, o resultado no \textit{SonarQube} demonstra
+oportunidades de melhoria em duplicação de código, cobertura de testes e número de
+\textit{open issues} de mantenibilidade.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.90\textwidth]{images/sonarqube.png}
+    \caption{Resultados da análise de qualidade do código no \textit{SonarQube}.
+        Embora aprovado no \textit{Quality Gate}, foram identificados pontos críticos relacionados
+        à duplicação de código e cobertura de testes.}
+    \label{fig:sonarqube-resultados}
+\end{figure}
+
+***TODO*** ADICIONAR O QUE FALTA COM PIERRE

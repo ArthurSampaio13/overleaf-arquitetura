@@ -1,0 +1,94 @@
+\documentclass[a4paper,11pt]{article}
+
+% ----------------------------------------------------
+% Idioma e codificação
+% ----------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+
+% ----------------------------------------------------
+% Layout e formatação
+% ----------------------------------------------------
+\usepackage[top=15mm,bottom=25mm,left=20mm,right=20mm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{0.6em}
+\usepackage{indentfirst}
+\usepackage{times}
+\usepackage{microtype}
+
+% ----------------------------------------------------
+% Figuras e tabelas
+% ----------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[table,xcdraw]{xcolor}
+
+% ----------------------------------------------------
+% Títulos
+% ----------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\setcounter{secnumdepth}{3}
+
+
+% ----------------------------------------------------
+% Links e referências
+% ----------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black
+}
+
+
+% ----------------------------------------------------
+% Código
+% ----------------------------------------------------
+\usepackage{listings}
+
+% ----------------------------------------------------
+% Cabeçalho / rodapé
+% ----------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{OpenOps - Relatório Arquitetural}
+\rhead{\thepage}
+
+% ----------------------------------------------------
+% Documento
+% ----------------------------------------------------
+\begin{document}
+
+\input{sections/capa.tex}
+
+\newpage
+\input{sections/00-resumo.tex}
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{sections/01-introducao.tex}
+\input{sections/02-metodologia.tex}
+\input{sections/03-metricas.tex}
+\input{sections/04-resultados.tex}
+\input{sections/05-propostas.tex}
+\input{sections/06-conclusao.tex}
+
+\newpage
+\renewcommand\refname{Referências}
+\bibliographystyle{plain}
+\bibliography{referencias.bib}
+
+\end{document}
