@@ -36,7 +36,12 @@
 \titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
 \titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
-\setcounter{secnumdepth}{3}
+
+% ----------------------------------------------------
+% Controle de numeração e níveis no sumário
+% ----------------------------------------------------
+\setcounter{secnumdepth}{2} % numera até \subsection (ex: 5.1, 5.2)
+\setcounter{tocdepth}{2}    % mostra até \subsection no sumário
 
 
 % ----------------------------------------------------

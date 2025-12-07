@@ -1,28 +1,81 @@
 \section{Propostas/Sugestões de Melhoria e Reavaliação}
 
-As propostas de melhoria visam mitigar os \textit{trade-offs} identificados e fortalecer a
-manutenibilidade e a evolução do \textit{OpenOps}, considerando comportamento arquitetural
-e qualidade do código.
+As propostas de melhoria foram definidas com base nas métricas observadas e na avaliação dos
+trade-offs identificados na Seção Análise (Resultados). O objetivo principal foi mitigar pontos críticos de
+complexidade e melhorar a manutenibilidade e a qualidade geral do código, mantendo a arquitetura modular existente.
 
-\subsection{Overview do que foi desenvolvido}
+\subsection{Overview do que foi Desenvolvido para Melhorar o Estado Atual da Aplicação}
 
-*** TODO *** PEGAR COM PIERRE
-
-\subsection{Reavaliação das métricas}
-
-A reavaliação das métricas é essencial para validar a eficácia das melhorias propostas.
-Esse processo consiste em três etapas:
+As intervenções se concentraram inicialmente no módulo \textit{Engine}, apontado pela análise estática do
+\textit{SonarQube} como o componente de maior complexidade cognitiva (49 pontos, limite recomendado: 15).
+A função afetada (\texttt{props-processor.ts}) foi refatorada, com a lógica reorganizada em subfunções e
+remoção de ramificações redundantes. Essa intervenção teve como objetivos:
 
 \begin{itemize}
-    \item \textbf{Baseline:} definição dos valores atuais de LCOM, CBO e complexidade
-          ciclomática como referência inicial.
-
-    \item \textbf{Comparação:} após as intervenções, novas análises devem ser realizadas
-          e comparadas com a linha de base para detectar redução de acoplamento,
-          aumento de coesão e diminuição de complexidade em áreas críticas como
-          \textit{Engine} e \textit{Blocks}.
-
-    \item \textbf{Confirmação:} melhorias serão consideradas efetivas caso as métricas
-          demonstrem um código mais modular, com menor dependência entre módulos
-          e estrutura mais simples de manutenção e teste.
+      \item Reduzir a complexidade cognitiva e melhorar a legibilidade do código;
+      \item Aumentar a testabilidade e a previsibilidade de execução do \textit{Engine};
+      \item Facilitar futuras extensões de funcionalidade sem aumentar a dívida técnica.
 \end{itemize}
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=.92\textwidth]{images/code-refactor.png}
+      \caption{Trecho do \textit{OpenOps Engine} após refatoração da função de alta complexidade.}
+      \label{fig:complexidade-refatorada}
+\end{figure}
+
+Além da refatoração pontual, foram propostas melhorias estruturais adicionais para reforçar
+a observabilidade, a governança e a sustentabilidade da arquitetura:
+
+\begin{itemize}
+      \item \textbf{Monitoramento contínuo de qualidade:} Criação de um painel integrado de observabilidade
+            com métricas como LCOM, CBO e Complexidade Ciclomática, emitindo alertas automáticos em
+            casos de degradação arquitetural.
+
+      \item \textbf{Rastreamento distribuído e telemetria:} Instrumentação dos microsserviços do
+            \textit{OpenOps} com rastreamento distribuído (ex.: OpenTelemetry), possibilitando a
+            correlação de eventos e análise de desempenho entre componentes.
+
+      \item \textbf{Governança do Monorepo:} Reforço no uso das restrições de dependência do
+            \textit{Nx} para prevenir acoplamento acidental e preservar a independência entre módulos.
+
+      \item \textbf{Cobertura de testes automatizados:} Expansão gradual da cobertura de testes
+            unitários e de integração para reduzir vulnerabilidades não detectadas.
+\end{itemize}
+
+Essas ações formam um conjunto coeso de medidas voltadas à evolução arquitetural contínua
+do \textit{OpenOps}, promovendo uma base mais sustentável e observável para o projeto.
+
+\subsection{Reavaliação das Métricas e Confirmação de Melhoria}
+
+Após a refatoração, uma nova análise foi conduzida no \textit{SonarQube} para verificar os
+efeitos das modificações. A Tabela~\ref{tab:comparacao-refatoracao} apresenta a comparação direta entre as
+métricas antes e depois da intervenção.
+
+\begin{table}[H]
+      \centering
+      \caption{Comparação de Métricas — Antes e Depois da Refatoração no \textit{OpenOps Engine}}
+      \label{tab:comparacao-refatoracao}
+      \begin{tabular}{l c c c}
+            \toprule
+            \textbf{Métrica}                        & \textbf{Antes} & \textbf{Depois} & \textbf{Variação} \\
+            \midrule
+            Dívida Técnica                          & 1h 45min       & 1h 6min         & -39min            \\
+            \textit{Code Smells}                    & 16             & 15              & -1                \\
+            Duplicação de Código                    & 2.3\%          & 2.3\%           & Estável           \\
+            Complexidade Cognitiva (função crítica) & 49             & 15              & -70\%             \\
+            \bottomrule
+      \end{tabular}
+\end{table}
+
+A refatoração reduziu a complexidade cognitiva em aproximadamente 70\%, resultando em
+melhoria direta na legibilidade e na manutenibilidade do módulo. Esse ganho quantitativo
+também reflete uma redução da dívida técnica e uma diminuição do risco de regressões futuras.
+
+Esses resultados evidenciam a efetividade de intervenções localizadas como estratégia de
+evolução arquitetural incremental e confirmam que as melhorias aplicadas surtiram efeito
+mensurável sobre a qualidade do código.
+
+Como continuidade imediata, recomenda-se consolidar um \textbf{pipeline de observabilidade contínua}
+e expandir a \textbf{cobertura de testes automatizados}, garantindo o monitoramento constante
+da arquitetura e prevenindo regressões futuras.
