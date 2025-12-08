@@ -1,17 +1,17 @@
 \section{Introdução}
 
 Este relatório apresenta uma análise arquitetural detalhada do projeto 
-\textit{OpenOps}, uma plataforma de automação \textit{No-Code} de código 
-aberto orientada a \textit{FinOps}. O sistema utiliza \textit{workflows} 
+\textit{OpenOps}~\cite{OpenOps}, uma plataforma de automação \textit{No-Code} de código 
+aberto orientada a \textit{FinOps}~\cite{FinOpsFoundation}. O sistema utiliza \textit{workflows} 
 customizáveis para automatizar processos de otimização de custos, 
 orçamentação e alocação, promovendo colaboração entre equipes de 
-Engenharia, \textit{DevOps}, Finanças e demais \textit{stakeholders}.
+Engenharia, \textit{DevOps}~\cite{DevOpsHandbook}, Finanças e demais \textit{stakeholders}.
 
 A arquitetura é baseada em um \textit{Monorepo Modular} gerenciado pelo 
-\textit{Nx}, abrangendo os componentes principais da plataforma: 
+\textit{Nx}~\cite{NxDev}, abrangendo os componentes principais da plataforma: 
 \textit{Frontend}, \textit{Backend API}, \textit{Engine} (motor de execução 
 de \textit{workflows}) e \textit{Blocks} (módulos de integração). 
-O \textit{deploy} é realizado por meio de microsserviços conteinerizados, gerenciados com \textit{Helm}, garantindo escalabilidade e resiliência.
+O \textit{deploy} é realizado por meio de microsserviços conteinerizados, gerenciados com \textit{Helm}~\cite{Helm}, garantindo escalabilidade e resiliência.
 
 Esta análise consolida uma visão estruturada dos componentes, 
 dependências e métricas de modularidade e qualidade do código, 
@@ -20,7 +20,7 @@ fornecendo subsídios técnicos para a evolução contínua do sistema.
 \subsection{Objetivos}
 
 \subsubsection{Geral}
-Avaliar e documentar a arquitetura de software do \textit{OpenOps}, 
+Avaliar e documentar a arquitetura de software do \textit{OpenOps}~\cite{OpenOps}, 
 identificando seus estilos arquiteturais, analisando sua modularidade 
 e propondo melhorias fundamentadas em métricas de qualidade.
 
@@ -31,7 +31,7 @@ e propondo melhorias fundamentadas em métricas de qualidade.
     dos principais componentes (\textit{Frontend}, \textit{Backend API}, 
     \textit{Engine}, \textit{Blocks}).
     \item Justificar a adoção de microsserviços conteinerizados para 
-    \textit{deploy} em \textit{Kubernetes}.
+    \textit{deploy} em \textit{Kubernetes}~\cite{Kubernetes}.
     \item Avaliar modularidade com base em coesão, acoplamento, 
     abstração e conascência.
     \item Identificar \textit{trade-offs} arquiteturais relevantes.
@@ -39,19 +39,45 @@ e propondo melhorias fundamentadas em métricas de qualidade.
     pontos críticos identificados.
 \end{itemize}
 
+\subsection{Contexto e Adoção}
+
+O \textit{OpenOps}~\cite{OpenOps} surge como resposta à crescente demanda por
+ferramentas de automação em \textit{FinOps}~\cite{FinOpsFoundation}, prática consolidada pela
+\textit{FinOps Foundation}~\cite{FinOpsFoundation} para otimização de custos
+em ambientes de nuvem. A plataforma foi desenvolvida para atender organizações
+que necessitam de:
+
+\begin{itemize}
+    \item \textbf{Automação de workflows financeiros}: Processos repetitivos
+    de análise de custos, otimização de recursos e geração de relatórios
+    financeiros automatizados através de componentes modulares (\textit{Blocks}).
+
+    \item \textbf{Colaboração entre equipes}: Integração entre times de
+    Engenharia, \textit{DevOps}~\cite{DevOpsHandbook} e Finanças através de interfaces unificadas
+    e dashboards customizáveis.
+
+    \item \textbf{Código aberto e extensibilidade}: Alternativa open-source
+    a soluções proprietárias, permitindo customização completa e criação de
+    integrações específicas para necessidades organizacionais.
+\end{itemize}
+
+A plataforma já está em uso em ambiente de produção, com deployments ativos
+processando workflows de otimização de custos e gerando insights financeiros
+para equipes técnicas e de negócio.
+
 \subsection{Motivação}
 
-A evolução sustentável do \textit{OpenOps} depende de uma arquitetura 
+A evolução sustentável do \textit{OpenOps}~\cite{OpenOps} depende de uma arquitetura
 compreensível, modular e resiliente. A análise formal permite:
 
 \begin{itemize}
-    \item Aumentar a manutenibilidade: estrutura modular reduz 
+    \item Aumentar a manutenibilidade: estrutura modular reduz
     curva de aprendizado e esforço de evolução.
-    \item Garantir escalabilidade: confirma que o \textit{deploy} via 
-    \textit{Kubernetes} suporta crescimento horizontal na execução 
-    de \textit{workflows}.
-    \item Mitigar riscos: identifica gargalos de acoplamento e 
+    \item Garantir escalabilidade: confirma que o \textit{deploy} via
+    \textit{Kubernetes}~\cite{Kubernetes} suporta crescimento horizontal
+    na execução de \textit{workflows}.
+    \item Mitigar riscos: identifica gargalos de acoplamento e
     previne a formação de um ``monólito distribuído''.
-    \item Sustentar decisões estratégicas: estabelece base objetiva 
+    \item Sustentar decisões estratégicas: estabelece base objetiva
     para futuras definições de arquitetura e investimento.
 \end{itemize}

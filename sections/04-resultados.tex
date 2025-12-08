@@ -2,7 +2,7 @@
 
 \subsection{Estilos arquiteturais adotados pela ferramenta e sua justificativa}
 
-O \textit{OpenOps} adota uma arquitetura híbrida, combinando dois estilos principais:
+O \textit{OpenOps}~\cite{OpenOps} adota uma arquitetura híbrida, combinando dois estilos principais:
 \textit{Monorepo Modular} para organização do código-fonte e
 \textit{Microsserviços Conteinerizados} para o \textit{deploy} em produção.
 Essa abordagem busca otimizar reuso, modularidade e escalabilidade do sistema.
@@ -11,12 +11,12 @@ Essa abordagem busca otimizar reuso, modularidade e escalabilidade do sistema.
 O monorepo organiza o código em módulos bem definidos, como \textit{Frontend},
 \textit{Backend API}, \textit{Engine} e \textit{Blocks} de integração, facilitando
 compartilhamento e consistência de tipos, interfaces e utilitários.
-Essa estrutura também conta com gerenciamento de dependências por meio do \textit{Nx Graph},
+Essa estrutura também conta com gerenciamento de dependências por meio do \textit{Nx Graph}~\cite{NxDev},
 que impede ciclos e reduz acoplamento indesejado entre módulos.
 
 \begin{table}[H]
     \centering
-    \caption{Benefícios do estilo Monorepo Modular no \textit{OpenOps}.}
+    \caption{Benefícios do estilo Monorepo Modular no \textit{OpenOps}~\cite{OpenOps}.}
     \begin{tabular}{p{4cm} p{9cm}}
         \toprule
         \textbf{Benefício Arquitetural} & \textbf{Justificativa no OpenOps}                    \\
@@ -40,21 +40,23 @@ e manter consistência entre módulos centrais da plataforma.
 
 A Figura~\ref{fig:arquitetura-geral} apresenta a visão geral do \textit{OpenOps} em produção,
 destacando seus principais componentes: \textit{API}, \textit{Engine}, \textit{Frontend (React-UI)},
-\textit{Tables (Baserow)} e \textit{Analytics (Superset)}. Cada serviço é implantado
+\textit{Tables (Baserow)}~\cite{BaseRow} e \textit{Analytics (Superset)}~\cite{Superset}. Cada serviço é implantado
 como um \textit{Deployment} independente, com gerenciamento automatizado pelo
-\textit{ArgoCD}. Essa estrutura modular garante isolamento, escalabilidade e resiliência.
+\textit{ArgoCD}~\cite{ArgoCD}. Essa estrutura modular garante isolamento, escalabilidade e resiliência.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=.9\textwidth]{images/arquitetura_geral.png}
-    \caption{Visão geral da arquitetura}
+    \caption{Visão geral da arquitetura de \textbf{toda a aplicação}}
     \label{fig:arquitetura-geral}
 \end{figure}
 
 \textbf{Microsserviços Conteinerizados (Kubernetes/ArgoCD).}
 No ambiente produtivo, cada componente é implantado como um \textit{Deployment} independente
-no \textit{Kubernetes}, com atualizações contínuas via \textit{ArgoCD} (\textit{GitOps}). Serviços como
-\textit{Redis} e \textit{PostgreSQL} operam isolados e resilientes, assegurando continuidade operacional.
+no \textit{Kubernetes}~\cite{Kubernetes}, com atualizações contínuas via \textit{ArgoCD}~\cite{ArgoCD}
+(\textit{GitOps}). Serviços como \textit{Redis} e \textit{PostgreSQL} operam isolados e resilientes,
+assegurando continuidade operacional. Essa abordagem segue os princípios de microsserviços~\cite{Newman2015}
+aplicados à automação de processos financeiros.
 
 \begin{table}[H]
     \centering
@@ -77,7 +79,7 @@ no \textit{Kubernetes}, com atualizações contínuas via \textit{ArgoCD} (\text
 
 \subsubsection{Resumo da Modularidade}
 
-A modularidade do \textit{OpenOps} foi avaliada segundo quatro dimensões fundamentais:
+A modularidade do \textit{OpenOps}~\cite{OpenOps} foi avaliada segundo quatro dimensões fundamentais:
 
 \begin{itemize}
     \item \textbf{Coesão:} Cada módulo possui responsabilidade única (ex.: \textit{Engine} executa workflows; 
@@ -102,13 +104,13 @@ Apesar dos benefícios em escalabilidade e modularidade, a combinação de \text
 \textit{Microsserviços Conteinerizados} impõe desafios operacionais. Entre os principais trade-offs estão:
 
 \begin{itemize}
-    \item \textbf{Complexidade da Toolchain:} Exige proficiência em \textit{Nx}, \textit{Docker}, \textit{Helm}
-    e \textit{Kubernetes}, aumentando a curva de aprendizado da equipe.
+    \item \textbf{Complexidade da Toolchain:} Exige proficiência em \textit{Nx}~\cite{NxDev}, \textit{Docker}~\cite{Docker}, \textit{Helm}~\cite{Helm}
+    e \textit{Kubernetes}~\cite{Kubernetes}, aumentando a curva de aprendizado da equipe.
 
     \item \textbf{Overhead Operacional:} A comunicação entre microsserviços adiciona latência e demanda
     monitoramento, rastreamento distribuído e versionamento de APIs.
 
-    \item \textbf{Risco de Acoplamento Acidental:} Embora o \textit{Nx} imponha restrições de dependência,
+    \item \textbf{Risco de Acoplamento Acidental:} Embora o \textit{Nx}~\cite{NxDev} imponha restrições de dependência,
     más práticas de desenvolvimento podem comprometer o isolamento dos módulos.
 \end{itemize}
 
@@ -117,34 +119,11 @@ adoção dos estilos arquiteturais combinados.
 
 \subsection{Métricas avaliadas (Qualitativas e Quantitativas)}
 
-A arquitetura do \textit{OpenOps} demonstra boa modularidade: responsabilidade única por
+A arquitetura do \textit{OpenOps}~\cite{OpenOps} demonstra boa modularidade: responsabilidade única por
 módulo, baixo acoplamento entre \textit{Blocks} e adequada abstração no
-\textit{packages/blocks/framework}. Entretanto, a análise estática revelou pontos de atenção
-em complexidade e duplicação de código.
-
-Os resultados iniciais (\textit{baseline}) da análise do módulo \textit{OpenOps Engine} com
-\textit{SonarQube} são apresentados na Tabela~\ref{tab:baseline-sonar}.
-
-\begin{table}[H]
-    \centering
-    \caption{Linha de Base das Métricas de Qualidade do Código — \textit{OpenOps Engine}}
-    \label{tab:baseline-sonar}
-    \begin{tabular}{l c c}
-        \toprule
-        \textbf{Métrica}               & \textbf{Valor Inicial} & \textbf{Classificação} \\
-        \midrule
-        Bugs                           & 0                      & A                      \\
-        Vulnerabilidades               & 0                      & A                      \\
-        \textit{Security Hotspots}     & 4                      & E                      \\
-        \textit{Debt} (Dívida Técnica) & 1h 45min               & A                      \\
-        \textit{Code Smells}           & 16                     & A                      \\
-        Duplicação de Código           & 2.3\%                  & -                      \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-A Tabela demonstra que o projeto apresenta base segura e com boa manutenibilidade, mas
-já há sinais de acúmulo de dívida técnica e riscos de manutenção que exigem monitoramento.
+\textit{packages/blocks/framework}. Entretanto, a análise estática com
+\textit{SonarQube}~\cite{SonarQube} revelou pontos de atenção em complexidade e
+duplicação de código, especialmente no módulo \textit{Engine}.
 
 Uma função crítica apresentou Complexidade Cognitiva igual a 49 (limite permitido: 15),
 conforme Figura~\ref{fig:complexidade-original}, impactando diretamente na dívida técnica e
@@ -160,18 +139,39 @@ na dificuldade de evolução da lógica do \textit{Engine}.
 A Figura evidencia um ponto crítico cuja manutenção representa alto risco de falhas e custo
 operacional, reforçando a necessidade de refatoração direcionada.
 
-Os resultados gerais do \textit{SonarQube} também estão apresentados na
-Figura~\ref{fig:sonarqube-resultados}, sintetizando o estado inicial do projeto.
+Para uma visão consolidada do módulo \textit{Engine}, a Tabela~\ref{tab:sonarqube-engine-baseline}
+apresenta todas as métricas do \textit{SonarQube}~\cite{SonarQube}, detalhando o estado inicial deste componente
+crítico antes de qualquer intervenção.
 
-\begin{figure}[H]
+\begin{table}[H]
     \centering
-    \includegraphics[width=.92\textwidth]{images/Geral-original.jpeg}
-    \caption{Resumo da qualidade do código no \textit{SonarQube} — versão original.}
-    \label{fig:sonarqube-resultados}
-\end{figure}
+    \caption{Métricas Consolidadas do SonarQube do \textbf{módulo Engine} (baseline - antes da refatoração)}
+    \label{tab:sonarqube-engine-baseline}
+    \begin{tabular}{l c c}
+        \toprule
+        \textbf{Métrica} & \textbf{Valor} & \textbf{Classificação} \\
+        \midrule
+        Quality Gate & Passed & - \\
+        Bugs & 0 & A \\
+        Vulnerabilidades & 0 & A \\
+        Security Hotspots & 4 (0.0\% revisados) & E \\
+        Dívida Técnica & 1h 45min & A \\
+        Code Smells & 16 & A \\
+        Duplicação de Código & 2.3\% (5.7k linhas) & - \\
+        Duplicated Blocks & 4 & - \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
-Essa visualização reforça os elementos que devem ser priorizados na evolução da
-arquitetura, especialmente para prevenir o crescimento descontrolado da dívida técnica.
+Essa análise consolidada do \textit{Engine} reforça os elementos que devem ser priorizados na
+evolução deste módulo, especialmente para prevenir o crescimento descontrolado da dívida técnica
+neste componente responsável pela execução dos workflows.
+
+\textbf{Escopo das Intervenções.}
+É importante ressaltar que as intervenções de refatoração foram realizadas \textbf{exclusivamente
+no módulo Engine}, componente crítico responsável pela execução de workflows. As demais partes da
+aplicação (API, Frontend, Blocks) não foram modificadas nesta etapa, mantendo sua estabilidade
+operacional e permitindo uma análise focada no componente de maior complexidade.
 
 A refatoração aplicada no módulo \textit{Engine} reduziu a Complexidade Cognitiva de 49 para 15,
 representando uma melhora de aproximadamente 70\% em legibilidade e testabilidade.

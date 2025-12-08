@@ -7,7 +7,7 @@ complexidade e melhorar a manutenibilidade e a qualidade geral do código, mante
 \subsection{Overview do que foi Desenvolvido para Melhorar o Estado Atual da Aplicação}
 
 As intervenções se concentraram inicialmente no módulo \textit{Engine}, apontado pela análise estática do
-\textit{SonarQube} como o componente de maior complexidade cognitiva (49 pontos, limite recomendado: 15).
+\textit{SonarQube}~\cite{SonarQube} como o componente de maior complexidade cognitiva (49 pontos, limite recomendado: 15).
 A função afetada (\texttt{props-processor.ts}) foi refatorada, com a lógica reorganizada em subfunções e
 remoção de ramificações redundantes. Essa intervenção teve como objetivos:
 
@@ -33,22 +33,22 @@ a observabilidade, a governança e a sustentabilidade da arquitetura:
             casos de degradação arquitetural.
 
       \item \textbf{Rastreamento distribuído e telemetria:} Instrumentação dos microsserviços do
-            \textit{OpenOps} com rastreamento distribuído (ex.: OpenTelemetry), possibilitando a
+            \textit{OpenOps}~\cite{OpenOps} com rastreamento distribuído (ex.: OpenTelemetry~\cite{OpenTelemetry}), possibilitando a
             correlação de eventos e análise de desempenho entre componentes.
 
       \item \textbf{Governança do Monorepo:} Reforço no uso das restrições de dependência do
-            \textit{Nx} para prevenir acoplamento acidental e preservar a independência entre módulos.
+            \textit{Nx}~\cite{NxDev} para prevenir acoplamento acidental e preservar a independência entre módulos.
 
       \item \textbf{Cobertura de testes automatizados:} Expansão gradual da cobertura de testes
             unitários e de integração para reduzir vulnerabilidades não detectadas.
 \end{itemize}
 
 Essas ações formam um conjunto coeso de medidas voltadas à evolução arquitetural contínua
-do \textit{OpenOps}, promovendo uma base mais sustentável e observável para o projeto.
+do \textit{OpenOps}~\cite{OpenOps}, promovendo uma base mais sustentável e observável para o projeto.
 
 \subsection{Reavaliação das Métricas e Confirmação de Melhoria}
 
-Após a refatoração, uma nova análise foi conduzida no \textit{SonarQube} para verificar os
+Após a refatoração, uma nova análise foi conduzida no \textit{SonarQube}~\cite{SonarQube} para verificar os
 efeitos das modificações. A Tabela~\ref{tab:comparacao-refatoracao} apresenta a comparação direta entre as
 métricas antes e depois da intervenção.
 

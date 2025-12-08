@@ -1,11 +1,37 @@
 \section{Conclusão e Trabalhos Futuros}
 
-A análise arquitetural do \textit{OpenOps} demonstrou que o projeto apresenta uma
-arquitetura sólida, moderna e bem alinhada às boas práticas de engenharia de software.
+A análise arquitetural do \textit{OpenOps}~\cite{OpenOps} demonstrou que o projeto apresenta uma
+arquitetura sólida, moderna e bem alinhada às boas práticas de engenharia de software~\cite{Richards2020}.
 A combinação do \textit{Monorepo Modular} (via \textit{Nx}) com \textit{Microsserviços Conteinerizados}
-(via \textit{Kubernetes/ArgoCD}) proporcionou modularidade elevada, escalabilidade horizontal e
+(via \textit{Kubernetes/ArgoCD}~\cite{Kubernetes,ArgoCD}) proporcionou modularidade elevada, escalabilidade horizontal e
 maior previsibilidade no desenvolvimento. A separação de responsabilidades entre
 \textit{API}, \textit{Engine} e \textit{Blocks} contribuiu para alta coesão e baixo acoplamento.
+
+\subsection{Lições Aprendidas}
+
+A implementação do \textit{OpenOps}~\cite{OpenOps} em ambiente de produção revelou lições práticas importantes
+para projetos de automação \textit{FinOps}~\cite{FinOpsFoundation}:
+
+\begin{itemize}
+      \item \textbf{Modularidade como requisito não funcional}: A arquitetura modular foi essencial
+            para permitir desenvolvimento paralelo de \textit{Blocks} de integração sem impactar o
+            \textit{Engine} ou a \textit{API}. Isso acelerou o \textit{time-to-market} de novas
+            funcionalidades.
+
+      \item \textbf{Monitoramento contínuo de complexidade}: A detecção precoce de alta complexidade
+            cognitiva (49 pontos) permitiu refatoração direcionada antes que o componente se tornasse
+            crítico para manutenção. O uso de análise estática integrada ao CI/CD é crucial.
+
+      \item \textbf{Trade-off entre flexibilidade e operação}: Microsserviços trouxeram isolamento
+            e escalabilidade, mas exigiram investimento em observabilidade, rastreamento distribuído
+            e versionamento de APIs. Para projetos menores, essa complexidade pode não se justificar.
+
+      \item \textbf{Open-source para FinOps}: A natureza open-source do projeto permitiu customizações
+            específicas para diferentes contextos organizacionais, algo difícil em soluções proprietárias.
+            No entanto, demanda governança clara de contribuições e manutenção de compatibilidade.
+\end{itemize}
+
+\subsection{Limitações}
 
 Por outro lado, foram identificadas limitações importantes, como a necessidade de
 maior cobertura de testes automatizados e ausência de um acompanhamento contínuo das
@@ -26,6 +52,6 @@ Como trabalhos futuros, propõe-se:
             de impacto em manutenção e produtividade.
 \end{itemize}
 
-Com a execução dessas iniciativas, o \textit{OpenOps} tende a se consolidar como uma
+Com a execução dessas iniciativas, o \textit{OpenOps}~\cite{OpenOps} tende a se consolidar como uma
 plataforma observável, sustentável e escalável, fortalecendo sua posição no ecossistema
-de automação e \textit{FinOps}.
+de automação e \textit{FinOps}~\cite{FinOpsFoundation}.
